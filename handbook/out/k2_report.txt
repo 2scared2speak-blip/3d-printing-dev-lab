@@ -1,0 +1,5 @@
+Jobs recorded        5  3 completed, 1 cancelled, 1 error
+Printing time        3.3 h
+Filament (estimate)  105 g, assuming everything was PLA
+Cost (estimate)      2.11 at 20.0 per kg
+Utilisation          3.4 % of the time between the first and last job

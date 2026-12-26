@@ -1,0 +1,1 @@
+{'points': 38401, 'path_m': 32.13, 'grams_pla': 6.0, 'size_mm': [64.1, 65.0, 40.0], 'never_goes_down': True}

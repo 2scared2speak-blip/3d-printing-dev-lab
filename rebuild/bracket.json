@@ -1,0 +1,9 @@
+{
+  "parameters": {"length": 60, "width": 20, "wall": 4, "rise": 35, "hole": 4.4, "margin": 10},
+  "steps": [
+    {"shape": "rounded_box", "x": "length", "y": "width", "z": "wall", "r": 3},
+    {"shape": "box", "x": "wall", "y": "width", "z": "rise", "at": ["-length/2 + wall/2 + 3", 0, 0]},
+    {"do": "cut", "shape": "cylinder", "d": "hole", "h": "wall + 2", "at": ["length/2 - margin", 0, -1]},
+    {"do": "cut", "shape": "cylinder", "d": "hole", "h": "wall + 2", "at": ["length/2 - margin - 18", 0, -1]}
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Tray designer</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#f1f5f9;color:#1e293b}
+main{max-width:900px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+h1{grid-column:1/-1;font-size:22px;margin:0}form,figure{background:#fff;border-radius:12px;padding:16px;margin:0}
+label{display:grid;grid-template-columns:1fr 100px;align-items:center;margin-bottom:8px}
+input{font:inherit;padding:8px;border:1px solid #94a3b8;border-radius:8px;width:100%}
+a.button{display:block;text-align:center;background:#1e3a5f;color:#fff;padding:12px;border-radius:8px;text-decoration:none}
+canvas{width:100%;display:block;touch-action:none}#say{min-height:1.4em;margin:8px 0}.bad{color:#b91c1c}
+</style><main><h1>Tray designer</h1><form id="f"></form>
+<figure><canvas id="c" width="600" height="460"></canvas><p id="say"></p>
+<a class="button" id="get" href="#">Download STL</a></figure></main><script>
+const fields=[['length','Length, mm',80],['width','Width, mm',50],['height','Height, mm',25],['wall','Wall, mm',2],
+['compartments','Compartments',2],['hole','Cable hole, mm (0 = none)',5],['text','Text on the front','K2']];
+const f=document.getElementById('f'),say=document.getElementById('say'),c=document.getElementById('c');
+for(const[n,t,v]of fields){const l=document.createElement('label');l.textContent=t;const i=document.createElement('input');
+i.name=n;i.value=v;if(n!=='text'){i.type='number';i.step='any'}l.append(i);f.append(l)}
+let T=[],turn=.7,tilt=1.0,timer,run=0;
+async function load(){const q='model.stl?'+new URLSearchParams(new FormData(f)),me=++run;
+const r=await fetch(q);if(me!==run)return;if(!r.ok){say.textContent=(await r.json()).error;say.className='bad';return}
+document.getElementById('get').href=q;const v=new DataView(await r.arrayBuffer()),n=v.getUint32(80,true);T=[];
+let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<n;i++)T.push([0,1,2].map(k=>[0,1,2].map(a=>{
+const x=v.getFloat32(96+i*50+k*12+a*4,true);lo[a]=Math.min(lo[a],x);hi[a]=Math.max(hi[a],x);return x})));
+const m=lo.map((x,a)=>(x+hi[a])/2),s=430/Math.hypot(...lo.map((x,a)=>hi[a]-x));
+T=T.map(t=>t.map(p=>p.map((x,a)=>(x-m[a])*s)));say.className='';
+say.textContent=lo.map((x,a)=>(hi[a]-x).toFixed(1)).join(' x ')+' mm, '+n+' triangles';draw()}
+function draw(){const g=c.getContext('2d'),C=Math.cos(turn),S=Math.sin(turn),D=Math.cos(tilt),E=Math.sin(tilt);
+g.clearRect(0,0,600,460);const out=[];for(const t of T){const q=t.map(([x,y,z])=>{const X=x*C-y*S,Y=x*S+y*C;
+return[X,-(z*E+Y*D),Y*E-z*D]});const u=[0,1,2].map(a=>q[1][a]-q[0][a]),r=[0,1,2].map(a=>q[2][a]-q[0][a]);
+const N=[u[1]*r[2]-u[2]*r[1],u[2]*r[0]-u[0]*r[2],u[0]*r[1]-u[1]*r[0]],L=Math.hypot(...N)||1;
+out.push([q,(q[0][2]+q[1][2]+q[2][2]),Math.abs(N[2]/L)*.7+Math.abs(N[0]/L)*.25])}
+out.sort((a,b)=>b[1]-a[1]);for(const[q,,l]of out){g.beginPath();q.forEach((p,i)=>g[i?'lineTo':'moveTo'](300+p[0],230+p[1]));
+g.closePath();g.fillStyle=g.strokeStyle='hsl(212 52% '+(26+l*48)+'%)';g.fill();g.stroke()}}
+c.onpointermove=e=>{if(e.buttons){turn+=e.movementX*.01;tilt=Math.min(1.57,Math.max(0,tilt-e.movementY*.01));draw()}};
+f.oninput=()=>{clearTimeout(timer);timer=setTimeout(load,300)};f.onsubmit=e=>e.preventDefault();load();
+</script></html>

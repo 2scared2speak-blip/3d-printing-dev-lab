@@ -1,0 +1,7 @@
+{
+  "check": {"about": "Check every model file for problems", "run": ["python", "scripts/validate_models.py", "models"], "ask": false},
+  "test": {"about": "Run the project's tests", "run": ["python", "-m", "pytest", "-q"], "ask": false, "timeout": 600},
+  "status": {"about": "Read the printer once", "run": ["python", "-m", "k2monitor", "status"], "ask": false},
+  "backup": {"about": "Bundle the Git project into one backup file", "run": ["git", "bundle", "create", "backup.bundle", "--all"]},
+  "pull": {"about": "Get the newest version from GitHub", "run": ["git", "pull", "--ff-only"]}
+}

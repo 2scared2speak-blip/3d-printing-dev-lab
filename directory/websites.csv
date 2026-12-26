@@ -1,0 +1,27 @@
+name,category,what it offers,why it is worth it,url
+Creality Wiki,K2 and CFS,"Official manuals, CFS error codes and maintenance","First stop for every K2 question",https://wiki.creality.com
+Moonraker documentation,Printer API,"Every request, field and WebSocket message","The reference behind the monitoring chapter",https://moonraker.readthedocs.io/en/latest/
+Klipper documentation,Printer firmware,"Printer objects, macros, resonance and pressure advance","Explains what the numbers mean",https://www.klipper3d.org/
+Ellis' Print Tuning Guide,Print quality,"Step by step tuning with photographs","Teaches how to see a problem, not only how to fix it",https://ellis3dp.com/Print-Tuning-Guide/
+Teaching Tech Calibration,Print quality,"Interactive calibration pages","Generators explain each test. Do not send their G-code to the K2",https://teachingtechyt.github.io/calibration.html
+Prusa Knowledge Base,Print quality,"Materials and failures with clear pictures","Useful for every brand of printer",https://help.prusa3d.com
+CNC Kitchen,Research,"Measured strength and material tests","Shows data instead of opinions",https://www.cnckitchen.com
+FullControl,Experimental,"Design the nozzle path in the browser","Whole new class of objects",https://fullcontrol.xyz
+Kiri:Moto,Slicer in the browser,"Slicing, laser and CNC without installing anything","Runs in a phone browser and works locally",https://grid.space/kiri/
+OpenSCAD Cheat Sheet,CAD as code,"The whole language on one page","Keep it open while you learn",https://openscad.org/cheatsheet/
+CadQuery documentation,CAD as code,"Examples from simple plate to assemblies","The examples page is a course by itself",https://cadquery.readthedocs.io
+build123d documentation,CAD as code,"Introductory examples and key concepts","Clear explanation of modern CAD terms",https://build123d.readthedocs.io
+trimesh documentation,Python,"All mesh functions with examples","Look here before writing your own",https://trimesh.org
+Gridfinity,Storage,"The grid standard and links to generators","One standard, thousands of free parts",https://gridfinity.xyz
+3MF Consortium,File formats,"Specification and sample files","Explains what your multicolour file contains",https://3mf.io
+RepRap G-code page,G-code,"Meaning of every common command by firmware","Shows how much dialects differ",https://reprap.org/wiki/G-code
+Termux website,Android,"Installation sources and documentation","Links to the correct downloads",https://termux.dev/en/
+Python Tutorial,Python,"The official course","Second explanation when a lesson here is not enough",https://docs.python.org/3/tutorial/
+SQLite documentation,Databases,"Short, exact descriptions","Reference for the inventory project",https://sqlite.org/docs.html
+GitHub Actions documentation,Automation,"Workflow syntax and examples","Reference for the workflow chapter",https://docs.github.com/en/actions
+M5Stack Cardputer ADV,Hardware,"Pin map, sizes and schematics","Check this before you connect anything",https://docs.m5stack.com/en/core/Cardputer-Adv
+Random Nerd Tutorials,Hardware,"Complete ESP32 beginner projects","Wiring pictures for hundreds of sensors",https://randomnerdtutorials.com
+Hackaday.io,Projects,"Build logs of independent makers","Read the failures too, they teach the most",https://hackaday.io
+Software Heritage,Preservation,"Archive of public source code","Finds code whose original page is gone",https://www.softwareheritage.org
+Internet Archive,Preservation,"Old web pages and manuals","Last resort for lost documentation",https://archive.org
+SLSA,Security,"Levels of trust for software builds","Explains supply-chain attacks simply",https://slsa.dev

@@ -1,0 +1,3 @@
+40 layers, 0.20 to 0.20 mm
+Layer 10 at z = 2.10 mm: 8 outlines, 55 infill lines, 0.93 m of path
+Wrote handbook/out/slice_gear.svg

@@ -1,0 +1,14 @@
+       370  [Content_Types].xml
+       259  _rels/.rels
+   155,590  3D/3dmodel.model
+       507  Metadata/model_settings.config
+object 1: base, 156 triangles, 0 components
+object 2: border, 320 triangles, 0 components
+object 3: text, 2056 triangles, 0 components
+object 4: p10_multicolor_sign, 0 triangles, 3 components
+colour #1E3A5FFF  base
+colour #F97316FF  border
+colour #FFFFFFFF  text
+part 'base' prints with filament 1
+part 'border' prints with filament 2
+part 'text' prints with filament 3

@@ -1,0 +1,26 @@
+#import "lib.typ": *
+#set document(title: "Command cheat sheet: Termux, Git, Python and Creality K2")
+#set page(paper: "us-letter", margin: (x: 0.5in, y: 0.5in), footer: align(center, text(size: 7pt, fill: slate)[3D Printing Development Lab · December 2026 · IP = address of your printer · T Termux, L Linux, W Windows]))
+#set text(font: sans, size: 8.4pt)
+#set par(leading: 0.5em)
+#show raw: set text(font: mono, size: 1.08em)
+#let box-of(title, color, ..rows) = block(width: 100%, breakable: false, below: 8pt, stroke: 0.7pt + color, radius: 4pt, clip: true, {
+  block(width: 100%, fill: color, inset: (x: 7pt, y: 4pt), below: 0pt, text(fill: white, weight: "bold", size: 9.2pt, title))
+  block(above: 0pt, inset: (x: 5pt, y: 3pt), table(columns: (1.45fr, 1fr), stroke: none, inset: (x: 2pt, y: 2.3pt), ..rows.pos()))
+})
+#text(size: 19pt, weight: "bold", fill: navy)[Command cheat sheet] #h(1fr) #text(fill: slate)[Keep it beside the printer]
+#v(2pt)
+#columns(2, gutter: 10pt, {
+  box-of([Termux: start of every session], green, [`cd ~/3d-printing-dev-lab`], [go to the project], [`. .venv/bin/activate`], [environment on], [`git pull`], [newest version], [`termux-wake-lock`], [keep running with the screen off])
+  box-of([Termux: packages and files], green, [`pkg upgrade`], [update everything], [`pkg search NAME`], [find a package], [`pkg install NAME`], [install], [`termux-change-repo`], [other mirror], [`termux-setup-storage`], [access to phone files], [`cp A ~/storage/downloads/`], [give a file to Android], [`termux-open FILE`], [open with an app], [`df -h ~`], [free space])
+  box-of([Linux tools (T, L)], rgb("#6D28D9"), [`ls -lh`, `cd DIR`, `pwd`], [show, change, where], [`nano FILE`], [edit; Ctrl+O, Ctrl+X], [`rg "text"`], [search in files], [`find . -name "*.stl"`], [search file names], [`curl -s URL | jq .`], [read JSON], [`diff -u A B`], [compare], [`sha256sum FILE`], [fingerprint], [`tar -czf b.tgz DIR`], [pack], [`tmux`, `tmux attach`], [lasting session], [`ssh NAME@PC`], [other computer])
+  box-of([Python (T, L, W)], amber, [`python -m venv .venv`], [create environment], [`pip install -r requirements.txt`], [packages], [`python FILE.py --help`], [options], [`python -m pytest -q`], [tests], [`ruff check .`], [find mistakes])
+  box-of([Models (T, L, W)], amber, [`python projects/p01_calibration_cube.py`], [one project], [`python scripts/build_all.py`], [all 25], [`python scripts/validate_models.py`], [check files], [`openscad -o a.stl -D 'w=40' a.scad`], [OpenSCAD], [`python webcad/app.py`], [CAD at port 8085], [`python tools/inspect_3mf.py FILE`], [parts, colours], [`python tools/gcode_report.py FILE`], [time, grams, limits])
+  box-of([Git and GitHub (T, L, W)], slate, [`git status`, `git diff`], [what changed?], [`git add FILE`], [choose], [`git commit -m "..."`], [save version], [`git push`], [to GitHub], [`git pull --rebase`], [from GitHub], [`git switch -c NAME`], [new branch], [`git log --oneline -10`], [last versions], [`git revert ID`], [undo a version], [`gh auth login`], [log in], [`gh repo create N --private --source . --push`], [new repository], [`gh run watch`], [follow tests], [`gh run view --log-failed`], [error text], [`git tag v1.0; git push --tags`], [release])
+  box-of([Creality K2: only reading (T, L, W)], navy, [`python -m k2monitor setup IP`], [save address], [`... probe`], [which ports answer], [`... status`], [one reading], [`... cfs`], [slots], [`... watch`], [follow and notify], [`... dashboard`], [page at port 8080], [`... history`, `... report`], [past prints], [`... spool`], [filament stock], [`... diagnose`], [support report], [`... mock`], [pretend printer])
+  box-of([Ports of the K2], navy, [80], [Creality page], [4408], [Fluidd and Moonraker], [9999], [Creality channel, CFS], [22], [SSH, if switched on], [Never forward them on the router], [VPN instead])
+  box-of([Windows PowerShell], blue, [`.venv\Scripts\Activate.ps1`], [environment on], [`Test-NetConnection IP -Port 4408`], [port test], [`Invoke-RestMethod URL`], [read JSON], [`Get-FileHash FILE`], [fingerprint], [`$env:K2_HOST = "IP"`], [address for this window], [`winget install --id Git.Git -e`], [install], [`wsl --install`], [Linux on Windows])
+  box-of([AI assistants], rgb("#0F766E"), [`pkg install codex opencode`], [T: install], [`codex`, `opencode`], [start *in the project*], [`git commit` before], [way back], [`git diff` after], [look at everything], [`ollama run MODEL`], [local model])
+  box-of([Material and fit], red, [PLA 220 / 50 °C], [CFS yes], [PETG 250 / 70 °C], [CFS yes, dry], [ABS 250 / 100, ASA 260 / 90 °C], [closed, fresh air], [TPU 220 / 40 °C], [*spool holder, not CFS*], [Gap: press 0.05, tight 0.15], [mm per side], [Gap: lid 0.25, thread, hinge 0.35], [mm per side])
+  box-of([Before every print], red, [☐ Plate clean and empty], [☐ K2 profile, nozzle], [☐ Slots match the slicer], [☐ Preview seen], [☐ Smoke detector], [☐ Stay for layer 1])
+})

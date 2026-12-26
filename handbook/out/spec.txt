@@ -1,0 +1,2 @@
+{"length": 80.0, "width": 50.0, "height": 25.0, "wall": 2.0, "compartments": 3, "holes": 0, "hole": 4.4}
+Wrote handbook/out/part.scad. Next: openscad -o part.stl handbook/out/part.scad

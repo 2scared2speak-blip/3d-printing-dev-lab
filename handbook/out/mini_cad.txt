@@ -1,0 +1,2 @@
+bracket: 90.0 x 20.0 x 35.0 mm, 9.62 cm3, 688 triangles, 1 piece(s), OK
+Wrote bracket.stl

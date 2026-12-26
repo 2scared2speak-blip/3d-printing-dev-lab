@@ -1,0 +1,3 @@
+Filament 47.7 g = 0.95
+Power    1.28 h at 200 W = 0.04
+Total    1.00 (estimate)

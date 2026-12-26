@@ -1,0 +1,7 @@
+filename               p01.gcode
+slicer                 mock
+estimated_time         17m
+layer_height           0.2
+object_height          20.0
+filament_total         2650.0
+filament_weight_total  7.9

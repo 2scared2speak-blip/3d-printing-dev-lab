@@ -1,0 +1,119 @@
+$ curl -s http://127.0.0.1:4408/printer/info | jq .
+{
+  "result": {
+    "state": "ready",
+    "state_message": "Printer is ready",
+    "hostname": "K2-MOCK",
+    "software_version": "mock"
+  }
+}
+
+$ curl -s 'http://127.0.0.1:4408/printer/objects/query?extruder&heater_bed' | jq '.result.status.extruder'
+{
+  "temperature": 219.6043049753983,
+  "target": 220.0
+}
+
+$ curl -s http://127.0.0.1:4408/server/files/list | jq -r '.result[] | [.path, .size] | @tsv'
+p01_calibration_cube.gcode	412345
+p06_storage_tray.gcode	412345
+p05_phone_stand.gcode	412345
+p15_jar.gcode	412345
+p02_nameplate.gcode	412345
+
+$ curl -s http://127.0.0.1:4408/server/history/list | jq '[.result.jobs[] | .filament_used] | add / 1000'
+35.35
+
+$ echo '{"method":"get","params":{"boxsInfo":1}}' | websocat -n1 --protocol wsslicer ws://127.0.0.1:9999 | cut -c1-100
+{"nozzleTemp": "219.614696", "bedTemp0": "50.100000", "targetNozzleTemp": 220, "targetBedTemp0": 50,
+
+$ nc -zv -w2 127.0.0.1 4408
+Connection to 127.0.0.1 4408 port [tcp/*] succeeded!
+
+$ nmap -Pn -p 80,4408,9999 127.0.0.1 | tail -n +4
+
+PORT     STATE  SERVICE
+80/tcp   closed http
+4408/tcp open   slscc
+9999/tcp open   abyss
+
+Nmap done: 1 IP address (1 host up) scanned in 0.10 seconds
+
+$ rg -n 'def ' ~/lab/lab3d/export.py
+11:def save_stl(mesh, name, folder=None, floating=False):
+26:def save_3mf(parts, name, folder=None):
+79:def _grounded(mesh):
+
+$ rg -l 'websockets' ~/lab --type py
+/data/data/com.termux/files/home/lab/tools/api_explorer.py
+/data/data/com.termux/files/home/lab/k2monitor/mock.py
+/data/data/com.termux/files/home/lab/k2monitor/creality_ws.py
+/data/data/com.termux/files/home/lab/k2monitor/status.py
+
+$ find ~/lab/models -name '*.stl' -size +300k -exec ls -lh {} + | awk '{print $5, $9}'
+1.9M /data/data/com.termux/files/home/lab/models/p22_twisted_sculpture.stl
+
+$ grep -c 'def test' ~/lab/tests/*.py
+/data/data/com.termux/files/home/lab/tests/conftest.py:0
+/data/data/com.termux/files/home/lab/tests/test_apps.py:9
+/data/data/com.termux/files/home/lab/tests/test_fit.py:7
+/data/data/com.termux/files/home/lab/tests/test_monitor.py:11
+/data/data/com.termux/files/home/lab/tests/test_rebuild.py:12
+/data/data/com.termux/files/home/lab/tests/test_tools.py:8
+/data/data/com.termux/files/home/lab/tests/test_webcad.py:3
+
+$ sha256sum p01_calibration_cube.stl | tee cube.sha256
+a2ad2f8fc59b8f54a0ad2cbf89c47073cba34a89eea4b008329d0878ec9386cb  p01_calibration_cube.stl
+
+$ sha256sum -c cube.sha256
+p01_calibration_cube.stl: OK
+
+$ file p01_calibration_cube.stl
+p01_calibration_cube.stl: data
+
+$ stat -c '%s bytes, changed %y' p01_calibration_cube.stl
+24484 bytes, changed 2026-12-25 22:47:26.801538643 +0000
+
+$ diff -u a.ini b.ini
+--- a.ini	2026-12-25 22:47:26.980452482 +0000
++++ b.ini	2026-12-25 22:47:26.980452482 +0000
+@@ -1,2 +1,2 @@
+-wall=2
++wall=3
+ layer=0.20
+
+$ sed -i 's/^wall=.*/wall=4/' a.ini && cat a.ini
+wall=4
+layer=0.20
+
+$ yq '.printer.slots[0]' k.yaml
+1A
+
+$ tar -czf backup.tgz a.ini b.ini && tar -tzf backup.tgz
+a.ini
+b.ini
+
+$ rsync -avn a.ini b.ini copy/ | head -5
+sending incremental file list
+created directory copy
+a.ini
+b.ini
+
+
+$ tree -L 1 ~/lab/lab3d
+/data/data/com.termux/files/home/lab/lab3d
+├── __init__.py
+├── __pycache__
+├── check.py
+├── csg.py
+├── export.py
+├── gears.py
+└── shapes.py
+
+2 directories, 6 files
+
+$ openscad -o plate.stl -D 'w=30' plate.scad 2>&1 | tail -3
+Total rendering time: 0:00:00.000
+   Top level object is a 3D object:
+   Facets:          6
+

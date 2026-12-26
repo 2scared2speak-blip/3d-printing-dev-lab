@@ -1,0 +1,5 @@
+2026-12-20 completed        17m    7.9 g est.  p01_calibration_cube.gcode
+2026-12-21 completed     1h 11m   39.1 g est.  p06_storage_tray.gcode
+2026-12-22 cancelled        15m    9.2 g est.  p05_phone_stand.gcode
+2026-12-23 completed     1h 26m   47.1 g est.  p15_jar.gcode
+2026-12-24 error             5m    2.1 g est.  p02_nameplate.gcode

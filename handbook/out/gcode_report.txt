@@ -1,0 +1,23 @@
+file              plate_1.gcode
+support           0
+material          PLA;PLA;PLA
+flavor            klipper
+bed               50,50,50
+layer_height      0.2
+nozzle            220,220,220
+printer           Creality K2
+infill            15%
+walls             2
+filament_g        12.54, 1.10, 0.99
+total_g           14.63
+time              31m 10s
+lines             52302
+print_moves       29064
+arcs              1375
+layers            17
+tool_changes      7
+tools             [0, 1, 2]
+top_speed_mm_s    500
+hottest_c         220.0
+other_commands    {'SET_VELOCITY_LIMIT': 7023, 'M73': 113, 'EXCLUDE_OBJECT_START': 22, 'EXCLUDE_OBJECT_END': 22, 'M106': 20, 'M104': 8, 'M400': 8, 'M220': 7, 'G17': 6, 'EXCLUDE_OBJECT_DEFINE': 1, 'START_PRINT': 1, 'G21': 1}
+printed_area_mm   [[11.8, 109.2, 0.2], [197.2, 249.7, 3.4]]

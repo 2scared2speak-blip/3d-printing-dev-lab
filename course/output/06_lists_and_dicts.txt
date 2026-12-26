@@ -1,0 +1,3 @@
+Low spools: 1B
+{'PLA': 725, 'PETG': 410}
+Fullest first: ['1A', '1C', '1B']

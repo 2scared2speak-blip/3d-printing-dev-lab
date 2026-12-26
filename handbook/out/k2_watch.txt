@@ -1,0 +1,5 @@
+Watching 127.0.0.1 every 5 s. Ctrl+C stops it.
+15:39:22 printing     4%  nozzle 219.6  bed 50.0  chamber 31.5
+15:39:27 printing     6%  nozzle 220.3  bed 49.8  chamber 31.5
+15:39:32 printing     8%  nozzle 220.6  bed 50.1  chamber 31.6
+15:39:38 printing    10%  nozzle 220.0  bed 50.2  chamber 31.6

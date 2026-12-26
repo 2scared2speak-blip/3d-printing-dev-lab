@@ -1,0 +1,6 @@
+  spool holder empty
+> 1A           PLA   Hyper PLA     #1E3A5F  82% (RFID estimate)
+  1B           PLA   Hyper PLA     #F97316  64% (RFID estimate)
+  1C           PLA   PLA+          #FFFFFF  amount unknown
+  1D           empty
+CFS humidity: 34%

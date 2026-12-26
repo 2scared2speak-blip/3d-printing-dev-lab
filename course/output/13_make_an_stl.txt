@@ -1,0 +1,2 @@
+Closed surface: True | volume: 2000 mm3
+pyramid.stl 384 bytes = 84 header + 50 per triangle

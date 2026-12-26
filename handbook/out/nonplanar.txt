@@ -1,0 +1,5 @@
+Steepest slope: 13.3 degrees
+Step error with flat 0.2 mm layers: up to 0.20 mm
+Nozzle cone of 30 degrees: follows the curve
+The flat nozzle tip digs in 0.12 mm on the slope; keep that below the layer height
+Wrote handbook/out/nonplanar.svg

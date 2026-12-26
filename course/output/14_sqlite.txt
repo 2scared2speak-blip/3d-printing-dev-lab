@@ -1,0 +1,2 @@
+PLA  2 prints   47.0 g  100% succeeded
+TPU  1 prints   13.9 g  0% succeeded

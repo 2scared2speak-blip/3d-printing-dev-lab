@@ -1,0 +1,8 @@
+Testing 127.0.0.1 (connection tests only, nothing is changed)
+  80    no answer  Creality web interface
+  4408  open       Fluidd and the Moonraker API
+  4409  no answer  Mainsail (only if you added it)
+  7125  no answer  Moonraker directly
+  9999  open       Creality's own channel (CFS data)
+  22    open       SSH (only if root access is on)
+Moonraker mock answers on port 4408, Klipper is ready

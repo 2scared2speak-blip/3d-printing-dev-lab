@@ -1,0 +1,6 @@
+strategy         layers     path  rough time  mean step
+0.12 mm, 15 %       917   1274 m     137 min   0.033 mm
+0.20 mm, 15 %       550    764 m      82 min   0.054 mm
+0.28 mm, 15 %       393    547 m      59 min   0.076 mm
+adaptive, 15 %      420    580 m      62 min   0.072 mm
+0.20 mm, 40 %       550   1825 m     170 min   0.054 mm

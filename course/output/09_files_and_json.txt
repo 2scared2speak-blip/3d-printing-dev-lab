@@ -1,0 +1,2 @@
+print_settings.json holds 67 characters
+Read back and changed: {'material': 'PLA', 'nozzle': 220, 'bed': 50, 'walls': 4}

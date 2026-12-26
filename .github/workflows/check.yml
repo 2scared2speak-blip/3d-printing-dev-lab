@@ -1,0 +1,53 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        engine: [manifold, openscad]
+    env:
+      LAB3D_BACKEND: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - if: matrix.engine == 'openscad'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends openscad
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest -q
+      - run: python -m pytest -q template/tests
+      - name: Build every model
+        run: python scripts/build_all.py
+      - name: Check every mesh
+        run: python scripts/validate_models.py models --report report.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: models-${{ matrix.engine }}
+          path: |
+            models/*.stl
+            models/*.3mf
+            report.json
+
+  firmware:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [k2_monitor, bench_station]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install platformio
+      - run: pio run -d cardputer/${{ matrix.project }}

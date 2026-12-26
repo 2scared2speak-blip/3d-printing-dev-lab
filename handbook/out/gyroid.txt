@@ -1,0 +1,3 @@
+x02_gyroid: 29.95 x 29.95 x 29.95 mm, 7.1 cm3, 169656 triangles, 1 piece(s), OK
+  wrote models/x02_gyroid.stl
+Solid share: 26% of a full cube

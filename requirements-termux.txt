@@ -1,0 +1,7 @@
+# numpy, pillow and lxml come from pkg, booleans from OpenSCAD. See scripts/termux-setup.sh
+trimesh>=5
+networkx>=3
+flask>=3
+websockets>=15
+qrcode>=8
+pytest>=8

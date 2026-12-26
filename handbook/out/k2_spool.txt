@@ -1,0 +1,4 @@
+Added spool 1
+  1 1A  Creality    PLA   blue          1000 g of 1000  (measured)
+  1 1A  Creality    PLA   blue           952 g of 1000  (includes estimates)
+  1 1A  Creality    PLA   blue           940 g of 1000  (includes estimates)

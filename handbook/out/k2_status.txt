@@ -1,0 +1,9 @@
+State     printing
+File      p10_multicolor_sign.gcode
+Progress  [....................] 4%
+Layer     0 of 17
+Time      0m so far, about 3m left
+Filament  0.23 m used
+Nozzle    220.5 C (target 220)
+Bed       50.1 C (target 50)
+Chamber   31.5 C

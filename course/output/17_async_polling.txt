@@ -1,0 +1,3 @@
+K2: 48 %
+sleepy printer: no answer, trying again later
+Together: ['K2: 48 %', 'K2 two: 48 %']

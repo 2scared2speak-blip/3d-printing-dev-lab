@@ -1,0 +1,2 @@
+Spool(material='PLA', color='blue', grams=760)
+Refused: only 760 g left on blue PLA

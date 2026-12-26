@@ -1,0 +1,27 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/build_all.py
+      - run: python scripts/validate_models.py models
+      - run: cd models && zip -q ../models.zip *.stl *.3mf
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            models.zip
+            handbook/3d-printing-development-lab.pdf
+            handbook/command-cheat-sheet.pdf
+          generate_release_notes: true

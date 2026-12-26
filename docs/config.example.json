@@ -1,0 +1,8 @@
+{
+  "host": "192.168.1.50",
+  "http_port": 4408,
+  "ws_port": 9999,
+  "interval": 5.0,
+  "timeout": 4.0,
+  "api_key": ""
+}

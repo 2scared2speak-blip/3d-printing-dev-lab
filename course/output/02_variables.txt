@@ -1,0 +1,2 @@
+PLA part, 25.0 mm tall, watertight: True
+<class 'int'> <class 'float'>
